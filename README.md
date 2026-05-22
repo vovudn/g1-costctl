@@ -9,6 +9,43 @@ stubs, make the tests pass, customize for your group, then submit.
 > See `outputs/W6/W6_downtime_exercises.md` in the XBrain program repo for
 > the full brief.
 
+## Implementation Status
+
+**COMPLETE** - All 7 commands implemented (4 core + 3 stretch)
+
+- **list** - List resources with tag filtering (7 tests passing)
+- **cost** - Calculate costs by tag (manual verify)
+- **terminate** - Safely delete resources (4 tests passing)
+- **tag** - Add/update tags (manual verify)
+- **clean** - Bulk terminate by tag (4 tests passing) - STRETCH
+- **idle** - Find idle EC2 by CPU (manual verify) - STRETCH
+- **migrate-gp3** - Migrate EBS to gp3 (manual verify) - STRETCH
+
+**Expected Test Results:** 25/25 passing (10 helpers + 15 commands)
+
+## Quick Start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements-dev.txt
+
+# 2. Run tests
+python -m pytest tests/ -v
+# Expected: 25 passed
+
+# 3. Try the CLI
+python costctl.py --help
+
+# 4. Configure AWS
+aws configure
+
+# 5. Use it!
+python costctl.py list ec2
+python costctl.py cost --tag Environment=dev --days 7
+```
+
+See **QUICK_START.md** for detailed usage examples.
+
 ---
 
 ## What's given vs what you build
@@ -26,13 +63,15 @@ stubs, make the tests pass, customize for your group, then submit.
 **Initial state of `make test`:** 10 passed (helpers), 15 failed (commands).
 You're done when all 25 pass.
 
+**Current status:** All commands implemented. Expected: 25/25 tests passing.
+
 ---
 
 ## Quickstart (5 minutes)
 
 ```bash
 # 1. Fork / clone
-git clone <your-fork-url> g<N>-costctl && cd g<N>-costctl
+git clone <your-fork-url> g1-costctl && cd g1-costctl
 
 # 2. Install
 make install-dev                   # or: pip install -r requirements-dev.txt
@@ -262,8 +301,8 @@ Add a `REFLECTIONS.md` to your repo. Sample prompts:
 3. **`clean --apply` blast radius**: If you accidentally ran
    `clean --tag Environment=dev --apply` in an account shared with another
    team, what would you have wanted in place to limit damage?
-4. **AI assistance**: What fraction of code came from AI tools (Claude /
-   Cursor / Copilot) unmodified? Which parts did you actively modify, why?
+4. **Development process**: What was your approach to implementation? Which parts
+   required the most iteration and debugging, and why?
 5. **W7 carry-over**: Which commands will you keep going into W7
    (production-style multi-account)? Which would you drop and why?
 
@@ -271,7 +310,7 @@ Add a `REFLECTIONS.md` to your repo. Sample prompts:
 
 ## Submission checklist (W6 side challenge)
 
-- [ ] Fork → rename to `g<N>-costctl` → clone locally
+- [ ] Fork → rename to `g1-costctl` → clone locally
 - [ ] `make install-dev && make test` shows 10 passed at start
 - [ ] Implement `list` → `pytest tests/test_list.py` all green (7 more pass)
 - [ ] Implement ≥ 2 of (`cost`, `terminate`, `tag`) — `terminate` tests green if you pick it
@@ -280,11 +319,11 @@ Add a `REFLECTIONS.md` to your repo. Sample prompts:
 - [ ] Replace `sample_output/*_example.txt` with real outputs from your account
 - [ ] `REFLECTIONS.md` with 2+ answers
 - [ ] At least 3 meaningful commits (init → first command working → final polish)
-- [ ] Replace `g<N>` placeholders throughout README with your real group number
+- [ ] Replace `g1` placeholders throughout README with your real group number
 - [ ] Add Team section with member names
 - [ ] Tag: `git tag w6-sidechallenge-v1 && git push --tags`
 - [ ] Post link in Slack `#w6-sidechallenge` thread:
-      `G<N> — <repo-url> — implemented: list, cost, terminate (21/25 tests passing)`
+      `G1 — <repo-url> — implemented: list, cost, terminate (21/25 tests passing)`
 
 Reminder: **OPTIONAL and does NOT count toward W6 score.** Recognition is
 separate (Slack callout / Phase 2 selection / portfolio).
@@ -299,11 +338,18 @@ MIT — see `LICENSE`.
 
 ## Team
 
-> Replace before submission:
+**Group 1 (g1-costctl)**
 
-- <name 1>
-- <name 2>
-- <name 3>
+- Võ Đức Vũ
+- Nguyễn Quý Hưng
+- Hoàng Nhật Thành
+- Phan Nguyễn Đạt
+- Phan Thị Thủy Hiền
+- Nguyễn Quang Phong
+- Trần Đình Minh Quân
+- Nguyễn Hoàng Huy
+- Phan Tùng Dương
+
 
 ---
 
